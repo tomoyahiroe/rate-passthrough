@@ -1,86 +1,89 @@
 # rate-passthrough
 
-How far and how fast do BOJ policy-rate changes pass through to other Japanese
-interest rates? Focus: bank posted deposit rates around the 2026-12-17/18 BOJ meeting.
-See `proposal.pdf`.
+日本銀行の政策金利の変更は、ほかの金利にどれだけ、どの速さで波及するのか。銀行の預金金利への転嫁(金利パススルー)を、公表統計と、各行の店頭金利を毎日収集したデータで分析するプロジェクトです。2026年12月17〜18日の金融政策決定会合の前後を中心に観測しています。研究計画は `proposal.pdf` を参照してください。
 
-## Layout
+- 中間報告(記述統計):`report/index.md`。PDFは `bash report/build.sh` で作成します(下記)。
+- 収集期間:2026年12月9日〜(2027年1月下旬以降まで継続予定)
+
+## 構成
 
 ```
-collector/banks.toml   bank registry: URLs, bank type, robots/terms check results
-collector/fetch.py     daily raw fetcher (robots-aware, 1 request/page/day)
-collector/parse.py     raw pages -> data/rates.csv (rebuilds all days; issues -> data/parse_issues.csv)
-systemd/               user timer: runs fetch.py daily at ~10:00 JST
-data/raw/YYYY-MM-DD/   raw page bytes per bank/source   (gitignored: not redistributable)
-data/fetch_log.csv     one row per fetch attempt: status, HTTP code, size, sha256
-data/rates.csv         date, bank, bank_type, product (futsu|teiki), term_m, rate, as_of
-history/fetch_history.py   official series downloads (BOJ API, MOF, JBA TIBOR, JHF Flat35, BOJ meetings)
-history/build_history.py   -> data/history/{official,policy_events,policy_changes}.csv (+ restricted/)
-history/fetch_notices.py   bank news lists -> candidate rate-change notices
-history/build_notices.py   -> data/history/announcements.csv (announced, effective, old, new) + notice_issues.csv
-history/fetch_wayback.py   archived copies of the same rate pages (Internet Archive, since 2023-12)
-history/build_wayback.py   -> data/history/wayback_{rates,changes,issues}.csv; independent check on the notices
-history/build_levels.py    -> data/history/savings_levels.csv: each bank's savings rate at every BOJ decision
-PROGRESS.json          task list shown on the home-server dashboard (~/code_box/dashboard)
-env.nix                Python env (bs4, lxml, pandas, matplotlib, statsmodels, pdfplumber)
+collector/banks.toml       銀行の一覧:URL、業態、robots.txt・利用規約の確認結果
+collector/fetch.py         毎日の取得(robots.txt を確認、1ページにつき1日1回)
+collector/parse.py         保存したページ → data/rates.csv(全日分を作り直す。問題は data/parse_issues.csv)
+collector/survey.py        対象を増やすための候補銀行の調査 → data/survey/
+systemd/                   ユーザータイマー:毎日10時ごろ(日本時間)に取得と集計を実行
+data/raw/YYYY-MM-DD/       取得したページそのもの(gitignore:再配布不可)
+data/fetch_log.csv         取得1回につき1行:成否、HTTPコード、サイズ、sha256
+data/rates.csv             date, bank, bank_type, product (futsu|teiki), term_m, rate, as_of
+history/fetch_history.py   公表統計のダウンロード(日本銀行API、財務省、全銀協TIBOR、フラット35、決定会合の日程)
+history/build_history.py   → data/history/{official,policy_events,policy_changes}.csv(+ restricted/)
+history/build_surprise.py  → data/history/surprises.csv:決定日ごとの国債利回りの日次変化(政策サプライズ)
+history/fetch_notices.py   各行のお知らせ一覧 → 金利改定のお知らせの候補
+history/build_notices.py   → data/history/announcements.csv(発表日、適用日、改定前後の金利)+ notice_issues.csv
+history/fetch_wayback.py   同じ金利ページの過去の保存版(Internet Archive、2023年12月〜)
+history/build_wayback.py   → data/history/wayback_{rates,changes,issues}.csv:お知らせとの独立した照合
+history/build_levels.py    → data/history/savings_levels.csv:各決定日時点の各行の普通預金金利
+intraday/fetch_intraday.py 株価・為替の1分足を毎日保存(Yahoo Finance、gitignore:公開しない)
+report/                    中間報告(MyST Markdown → PDF)
+PROGRESS.json              作業の進み具合(自宅サーバーのダッシュボード用)
+env.nix                    Python 環境(bs4, lxml, pandas, matplotlib, statsmodels, pdfplumber)
 ```
 
-Fetching and parsing are separate on purpose: raw pages are saved every day, so a
-parser bug or a page redesign never loses data — parsers can be fixed and re-run
-over all saved days.
+取得と抽出はあえて分けています。ページを毎日そのまま保存しておくので、抽出プログラムの不具合やサイトのデザイン変更があってもデータは失われず、修正後に全日分を抽出し直せます。
 
-## Setup (already done on the home server)
+## セットアップ(自宅サーバーでは設定済み)
 
 ```sh
-nix-build env.nix -o .pyenv                       # Python env (+ GC root)
+nix-build env.nix -o .pyenv                       # Python 環境(GC root も兼ねる)
+nix-build intraday/env.nix -o intraday/.env       # 分足の取得用(yfinance)
 ln -sf $PWD/systemd/rate-fetch.{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now rate-fetch.timer
 ```
 
-Check: `systemctl --user list-timers rate-fetch.timer`, `tail data/fetch_log.csv`,
-`journalctl --user -u rate-fetch`.
+動作の確認:`systemctl --user list-timers rate-fetch.timer`、`tail data/fetch_log.csv`、`journalctl --user -u rate-fetch`
 
-**Note:** user timers run only while the user's systemd instance is alive (i.e. logged
-in). To run even when logged out: `sudo loginctl enable-linger tomoya`.
-`Persistent=true` catches up a missed run at the next start.
+**注意:** ユーザータイマーは、そのユーザーの systemd が動いている間(ログイン中)しか実行されません。ログアウト中も実行するには `sudo loginctl enable-linger $USER` を実行します。`Persistent=true` により、実行できなかった回は次の起動時に実行されます。
 
-## Collection ethics
+## 収集の倫理
 
-- Only banks whose robots.txt allows the page and whose site terms don't forbid
-  automated access (checked 2026-12-09; see `tos` in `banks.toml`).
-- Banks that block automated clients (みずほ, りそな, イオン) are excluded; no
-  browser-UA spoofing.
-- Identifying User-Agent, one request per page per day, ≥6 s between requests.
-- Raw pages are not published; only derived rate figures and code.
+- robots.txt がページへのアクセスを許可し、利用規約が自動取得を禁止していない銀行だけを対象にしています(2026年12月9日に確認。結果は `banks.toml` の `tos`)。利用規約のページが見つからなかった6行は、robots.txt が許可していることから対象に含めています。
+- 自動取得を遮断している銀行(みずほ、りそな、イオン)と、robots.txt で拒否している銀行(ソニー、SBI新生、東京スター)は除外しました。ブラウザを装うことはしていません。
+- 研究目的であることが分かる User-Agent を使い、1ページにつき1日1回、リクエストの間隔は6秒以上です。
+- 取得したページそのものは公開せず、抽出した金利の数値とコードのみを公開します。
 
-## Historical official data (`data/history/`)
+## 公表統計(`data/history/`)
 
-Downloaded by `history/fetch_history.py` and tidied by `history/build_history.py`; both run
-after the daily bank fetch (see `systemd/rate-fetch.service`) and can be re-run any time.
+`history/fetch_history.py` でダウンロードし、`history/build_history.py` で整形します。どちらも毎日の銀行の取得のあとに自動で実行され(`systemd/rate-fetch.service`)、いつでも手動で再実行できます。
 
-| file | contents | source / terms |
+| ファイル | 内容 | 出典・利用条件 |
 |---|---|---|
-| `official.csv` | long format `source,series,label,freq,date,value`: BOJ basic loan rate (daily), uncollateralized O/N call rate (daily), average posted deposit rates by term (weekly 2007-10..2022-03, monthly 2022-04..), new time-deposit rates by term (monthly, 1993..), new-loan rates by bank category (monthly, 1993..); MOF JGB yields 1–40y (daily, 2000..) | 出典：日本銀行「時系列統計データ」(non-commercial reuse with credit); 財務省「国債金利情報」(PDL1.0) |
-| `policy_events.csv` | every BOJ policy meeting since 2024: decision date, change/hold, statement titles, basic loan rate and call rate around it; upcoming meetings as `scheduled` | 日本銀行 公表文・決定会合日程 |
-| `policy_changes.csv` | days the basic loan rate changed since 2000 (effective dates, the business day after the decision) | derived from BOJ |
-| `restricted/tibor.csv` | JBA Japanese Yen TIBOR, daily 2014-04.. | **全銀協TIBOR運営機関: private use / quotation only — gitignored, never publish** |
-| `restricted/flat35.csv` | Flat35/20/50 min, max and most common rate, monthly from 2026-12 | **住宅金融支援機構: private use / quotation only — gitignored** |
+| `official.csv` | 縦長形式 `source,series,label,freq,date,value`。日本銀行:基準貸付利率(日次)、無担保コール翌日物(日次)、預金種類別の店頭金利の平均(週次 2007年10月〜2022年3月、月次 2022年4月〜)、定期預金の新規受入金利(月次、1993年〜)、業態別の貸出約定平均金利(月次、1993年〜)。財務省:国債金利 1〜40年(日次、2000年〜) | 出典:日本銀行「時系列統計データ」(出典を明記すれば非商用で利用可)、財務省「国債金利情報」(公共データ利用規約 PDL1.0) |
+| `policy_events.csv` | 2024年以降の決定会合:決定日、変更か据え置きか、公表文の題名、前後の基準貸付利率とコールレート。今後の会合は `scheduled` | 日本銀行 公表文・決定会合の日程 |
+| `policy_changes.csv` | 2000年以降に基準貸付利率が変わった日(適用日。決定の翌営業日) | 日本銀行のデータから作成 |
+| `surprises.csv` | 決定日ごとの国債1・2・5・10年の利回りの日次変化と、会合のない日の標準偏差で割った値(z) | 財務省のデータから作成 |
+| `restricted/tibor.csv` | 全銀協日本円TIBOR(日次、2014年4月〜) | **全銀協TIBOR運営機関:私的利用・引用のみ — gitignore、公開しない** |
+| `restricted/flat35.csv` | フラット35/20/50の最低・最高・最頻金利(月次、2026年12月〜) | **住宅金融支援機構:私的利用・引用のみ — gitignore** |
 
-Notes
-- BOJ posted-rate averages are across all banks (no split by bank category); our scraped
-  `data/rates.csv` is the only per-bank / per-type view.
-- Flat35's history is published only as charts (values recoverable to about ±0.02 pt), so it
-  is recorded monthly from 2026-12 instead.
-- Policy rate since 2024-03 = basic loan rate − 0.25 (e.g. 1.25% before the 2026-12-18 meeting).
+補足:
 
-## Report (Japanese, MyST Markdown)
+- 日本銀行の店頭金利の平均は全銀行の平均で、業態別の内訳はありません。銀行別・業態別にみられるのは、独自に収集した `data/rates.csv` だけです。
+- フラット35の過去の推移はグラフでしか公表されていない(読み取れる精度は約±0.02%pt)ため、2026年12月から毎月記録しています。
+- 2024年8月以降、政策金利(誘導目標)= 基準貸付利率 − 0.25% です(例:2026年12月18日の会合の前は1.25%)。
 
-`report/index.md` is the text; every table, figure and most numbers come from `report/build_stats.py`.
+## 株価・為替の1分足(`data/intraday/restricted/`)
+
+`intraday/fetch_intraday.py` が、銀行株(サンプルの銀行または持株会社)、TOPIX・日経225・銀行業のETF、ドル円の1分足を Yahoo Finance から取得します。Yahoo は直近7日分程度しか提供しないため、毎日の取得のあとに実行して蓄積しています。データは個人利用が前提のため gitignore しており、公開しません。
+
+## 中間報告(MyST Markdown → PDF)
+
+本文は `report/index.md` です。表・図と本文中の数値はすべて `report/build_stats.py` がデータから計算します。PDFは、Sphinx で HTML を作り、ヘッドレス Chromium で印刷して作成します。
 
 ```sh
-nix-build report/env.nix -o report/.env                      # once
-nix-build '<nixpkgs>' -A ipaexfont -o report/.font           # once (Japanese font for figures)
-.pyenv/bin/python3 report/build_stats.py
-report/.env/bin/sphinx-build -b html report report/_build    # open report/_build/index.html
+nix-build report/env.nix -o report/.env                      # 初回のみ
+nix-build '<nixpkgs>' -A ipaexfont -o report/.font           # 初回のみ(日本語フォント)
+bash report/build.sh                                         # → report/report.pdf
 ```
+
+`report/report.pdf` と `report/_generated/`(表・図)は生成物なので、リポジトリには含めていません。図6(12月18日の分足)は公開していない分足データから作るため、手元に分足データがある環境でのみ作成されます。
