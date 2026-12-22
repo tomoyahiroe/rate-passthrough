@@ -1,0 +1,10 @@
+{
+ "host": "www.lawsonbank.jp",
+ "status": "home_error: <HTTPError 403: 'Forbidden'>",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "",
+ "terms_hits": [],
+ "notes": [],
+ "requests": []
+}

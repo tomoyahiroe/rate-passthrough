@@ -1,0 +1,43 @@
+{
+ "host": "www.bank-daiwa.co.jp",
+ "status": "partial",
+ "rate_url": "https://www.bank-daiwa.co.jp/rate/",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {},
+  "as_of": "2026-12-09",
+  "std_terms": 0
+ },
+ "terms_url": "https://www.bank-daiwa.co.jp/policy/site/",
+ "terms_hits": [
+  "するGoogle Analyticsは、クッキー等を使用して、個人を特定する情報を含まずに、お客さまのアクセス情報などを自動的に収集し、Google社に送信します。収集される情報はGoogle社のプライバシーポリ",
+  "提供するAdobe Analyticsは、クッキー等を使用して、個人を特定する情報を含まずに、お客様のアクセス情報などを自動的に収集し、Adobe社に送信します。収集される情報はAdobe社のプライバシーポリシー"
+ ],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.bank-daiwa.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.bank-daiwa.co.jp/policy/site/"
+  ],
+  [
+   "ok",
+   "https://www.bank-daiwa.co.jp/rate/"
+  ],
+  [
+   "ok",
+   "https://www.bank-daiwa.co.jp/saving/futsu/"
+  ],
+  [
+   "ok",
+   "https://www.bank-daiwa.co.jp/saving/teiki/"
+  ],
+  [
+   "ok",
+   "https://www.bank-daiwa.co.jp/rate/ouen.html"
+  ]
+ ]
+}

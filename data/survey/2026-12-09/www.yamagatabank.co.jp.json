@@ -1,0 +1,37 @@
+{
+ "host": "www.yamagatabank.co.jp",
+ "status": "ok",
+ "rate_url": "https://www.yamagatabank.co.jp/release/rate_deposit.html",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.51,
+   "3": 0.525,
+   "6": 0.54,
+   "12": 0.6,
+   "24": 0.625,
+   "36": 0.65,
+   "48": 0.675,
+   "60": 0.725
+  },
+  "as_of": "2026-12-01",
+  "std_terms": 7
+ },
+ "terms_url": "https://www.yamagatabank.co.jp/aboutuse/",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.yamagatabank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.yamagatabank.co.jp/aboutuse/"
+  ],
+  [
+   "ok",
+   "https://www.yamagatabank.co.jp/release/rate_deposit.html"
+  ]
+ ]
+}

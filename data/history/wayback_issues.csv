@@ -1,0 +1,44 @@
+snapshot,bank,issue
+20240530101823,chibakogyo,futsu not found
+20240913085414,chibakogyo,futsu not found
+20250125033655,chibakogyo,futsu not found
+20250712230445,chibakogyo,futsu not found
+20251113024750,chibakogyo,futsu not found
+20260413022806,chibakogyo,futsu not found
+20260808071740,chibakogyo,futsu not found
+20231207234301,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240305130208,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240308013152,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240418012354,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240623130551,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240713102854,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240907025746,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20241113090258,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20241220090758,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20241224120047,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250102114841,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250123161545,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250204092503,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250323013239,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250406002416,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250506093055,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250617153815,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250619070728,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250806071420,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250907021711,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20250911030524,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20251018203703,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20251209080227,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20260227032311,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20260304025345,daiwa,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240227062134,gmoa,futsu not found
+20240313093707,gmoa,futsu not found
+20240521032203,gmoa,futsu not found
+20240406100814,jibun,futsu not found
+20240519023431,jibun,futsu not found
+20240523052443,jibun,futsu not found
+20260805141239,jpbank,parser error: IndexError('list index out of range')
+20260810174648,jpbank,parser error: IndexError('list index out of range')
+20250629223349,oita,no rates found
+20240326212748,paypay,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"
+20240427084345,paypay,"teiki terms missing: [1, 3, 6, 12, 24, 36, 60]"

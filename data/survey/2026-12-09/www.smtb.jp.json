@@ -1,0 +1,35 @@
+{
+ "host": "www.smtb.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "https://www.smtb.jp/general/web",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.smtb.jp/"
+  ],
+  [
+   "ok",
+   "https://www.smtb.jp/general/web"
+  ],
+  [
+   "ok",
+   "https://www.smtb.jp/personal/loan/rates"
+  ],
+  [
+   "ok",
+   "https://www.smtb.jp/personal"
+  ],
+  [
+   "ok",
+   "https://www.smtb.jp/personal/rate"
+  ],
+  [
+   "ok",
+   "https://www.smtb.jp/personal/rate/deposit"
+  ]
+ ]
+}

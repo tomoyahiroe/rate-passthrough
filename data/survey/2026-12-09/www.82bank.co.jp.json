@@ -1,0 +1,23 @@
+{
+ "host": "www.82bank.co.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "https://bank.82group.jp/use.html",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.82bank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://bank.82group.jp/use.html"
+  ],
+  [
+   "ok",
+   "https://bank.82group.jp/rate/yokin.html"
+  ]
+ ]
+}

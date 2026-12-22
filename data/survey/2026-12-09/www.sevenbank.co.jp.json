@@ -1,0 +1,39 @@
+{
+ "host": "www.sevenbank.co.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "https://www.sevenbank.co.jp/support/siteinfo.html",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.sevenbank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.sevenbank.co.jp/support/siteinfo.html"
+  ],
+  [
+   "ok",
+   "https://www.sevenbank.co.jp/policy/rules/sns_rules.html"
+  ],
+  [
+   "ok",
+   "https://www.sevenbank.co.jp/account/interest.html"
+  ],
+  [
+   "ok",
+   "https://www.sevenbank.co.jp/business/fee/"
+  ],
+  [
+   "ok",
+   "https://www.sevenbank.co.jp/personal/netbank/deposit_loan/deposit/summary.html"
+  ],
+  [
+   "ok",
+   "https://www.sevenbank.co.jp/personal/netbank/deposit_loan/teiki/summary.html"
+  ]
+ ]
+}

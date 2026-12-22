@@ -1,0 +1,28 @@
+# Nix build output (python env)
+.pyenv
+result
+
+# Raw bank pages: kept locally, not published (some banks' terms forbid republishing content)
+data/raw/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Official-data downloads: raw files are re-downloadable (history/fetch_history.py)
+data/history/raw/
+# JBA TIBOR and JHF Flat35 terms allow private use / quotation only: never publish these
+data/history/restricted/
+
+# Report build output
+report/.env
+report/.font
+report/_build/
+
+# Intraday market data (Yahoo via yfinance; J-Quants): personal-use terms, never publish
+data/intraday/restricted/
+intraday/.env
+
+# Report build outputs (regenerate with report/build.sh; F6 uses Yahoo-derived data)
+report/report.pdf
+report/_generated/

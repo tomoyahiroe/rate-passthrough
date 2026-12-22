@@ -1,0 +1,23 @@
+{
+ "host": "www.yamaguchibank.co.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "https://www.yamaguchibank.co.jp/other/terms/",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.yamaguchibank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.yamaguchibank.co.jp/other/terms/"
+  ],
+  [
+   "ok",
+   "https://www.yamaguchibank.co.jp/other/policy/sns_policy.html"
+  ]
+ ]
+}

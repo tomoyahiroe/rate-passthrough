@@ -1,0 +1,55 @@
+/* Academic-paper print style for the Sphinx "basic" theme. */
+@font-face { font-family: "IPAexMincho"; src: url("ipaexm.ttf"); }
+@font-face { font-family: "IPAexGothic"; src: url("ipaexg.ttf"); }
+@page { size: A4; margin: 22mm 20mm 22mm 20mm;
+        @bottom-center { content: counter(page); font: 9pt "IPAexMincho", serif; } }
+
+div.related, div.sphinxsidebar, div.footer, a.headerlink, #searchbox { display: none !important; }
+div.document, div.documentwrapper, div.bodywrapper, div.body { margin: 0 !important; padding: 0 !important;
+  max-width: none !important; min-width: 0 !important; background: none; }
+body { font-family: "Times New Roman", "IPAexMincho", serif; font-size: 10.5pt; line-height: 1.75;
+       color: #000; margin: 0 auto; max-width: 170mm; text-align: justify; }
+p { margin: 0 0 .55em; text-indent: 1em; }
+li p, td p, th p, .abstract p, .author-block p, figcaption p, caption p, dd p { text-indent: 0; }
+
+h1, h2, h3 { font-family: "IPAexGothic", sans-serif; font-weight: bold; text-align: left; break-after: avoid; }
+h1 { font-size: 15pt; text-align: center; line-height: 1.5; margin: 0 0 .6em; }
+h2 { font-size: 12pt; margin: 1.4em 0 .5em; }
+h3 { font-size: 10.5pt; margin: 1.1em 0 .4em; }
+
+.author-block { text-align: center; margin: 0 0 1.2em; line-height: 1.6; }
+.author-block p:first-child { font-size: 11.5pt; }
+.author-block p:last-child { font-size: 9.5pt; }
+.abstract { margin: 0 8mm 1.6em; padding: .6em 0; border-top: .6pt solid #000; border-bottom: .6pt solid #000;
+            font-size: 9.5pt; line-height: 1.65; }
+.abstract p { margin: 0 0 .35em; }
+
+/* booktabs-like tables, caption above */
+table.docutils { border-collapse: collapse; margin: .6em auto 1.2em; font-size: 8.6pt; line-height: 1.4;
+                 border-top: 1.2pt solid #000; border-bottom: 1.2pt solid #000; break-inside: avoid; }
+table.docutils caption { caption-side: top; font-size: 9.5pt; text-align: left; padding: 0 0 .35em; line-height: 1.5; }
+table.docutils th { border-bottom: .6pt solid #000; font-family: "IPAexGothic", sans-serif; font-weight: normal;
+                    padding: .25em .5em; vertical-align: bottom; }
+table.docutils td { border: none; padding: .18em .5em; vertical-align: top; }
+table.docutils td strong { font-family: "IPAexGothic", sans-serif; font-weight: normal; }
+table.docutils tr:has(td strong) td { padding-top: .5em; border-top: .4pt solid #888; }
+table.docutils thead { border: none; }
+.align-right, th.head.text-right, td.text-right { text-align: right; }
+span.caption-number { font-family: "IPAexGothic", sans-serif; margin-right: .5em; }
+
+/* figures, caption below */
+figure, div.figure { margin: .8em 0 1.3em; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; height: auto; }
+figcaption { font-size: 9pt; text-align: left; margin: .3em 4mm 0; line-height: 1.55; }
+
+div.math, .math-wrapper { margin: .5em 0; }
+span.eqno { float: right; }
+code, tt { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+ul, ol { margin: .2em 0 .7em; padding-left: 1.6em; }
+li { margin: .1em 0; }
+a { color: #000; text-decoration: none; }
+h2, h3 { break-after: avoid; }
+table.docutils .text-right, table.docutils .text-right p { text-align: right !important; }
+table.docutils .text-left, table.docutils .text-left p { text-align: left !important; }
+table.docutils td, table.docutils th { font-variant-numeric: tabular-nums; }
+table.docutils td:first-child { min-width: 5.5em; }

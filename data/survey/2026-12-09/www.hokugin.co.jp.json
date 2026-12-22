@@ -1,0 +1,35 @@
+{
+ "host": "www.hokugin.co.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "https://www.hokugin.co.jp/sitepolicy/",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.hokugin.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.hokugin.co.jp/sitepolicy/"
+  ],
+  [
+   "ok",
+   "https://www.hokugin.co.jp/kinri/"
+  ],
+  [
+   "ok",
+   "https://www.hokugin.co.jp/save/kouza/"
+  ],
+  [
+   "ok",
+   "https://www.hokugin.co.jp/save/teiki/"
+  ],
+  [
+   "ok",
+   "https://www.hokugin.co.jp/save/kouza/data/index_data01.pdf"
+  ]
+ ]
+}

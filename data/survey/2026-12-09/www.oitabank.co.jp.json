@@ -1,0 +1,37 @@
+{
+ "host": "www.oitabank.co.jp",
+ "status": "ok",
+ "rate_url": "https://www.oitabank.co.jp/interestrate-fee/kinri/yokin.html",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.515,
+   "3": 0.53,
+   "6": 0.55,
+   "12": 0.6,
+   "24": 0.7,
+   "36": 0.8,
+   "48": 0.85,
+   "60": 0.9
+  },
+  "as_of": "",
+  "std_terms": 7
+ },
+ "terms_url": "",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.oitabank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.oitabank.co.jp/interestrate-fee/kinri/"
+  ],
+  [
+   "ok",
+   "https://www.oitabank.co.jp/interestrate-fee/kinri/yokin.html"
+  ]
+ ]
+}

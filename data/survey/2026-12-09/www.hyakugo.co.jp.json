@@ -1,0 +1,33 @@
+{
+ "host": "www.hyakugo.co.jp",
+ "status": "ok",
+ "rate_url": "https://www.hyakugo.co.jp/kinri/?utm_campaign=kinri&utm_medium=top_page&utm_source=p_top_upper",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.65,
+   "3": 0.65,
+   "6": 0.65,
+   "12": 0.7,
+   "24": 0.8,
+   "36": 0.85,
+   "48": 0.95,
+   "60": 1.0
+  },
+  "as_of": "2026-12-07",
+  "std_terms": 7
+ },
+ "terms_url": "",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.hyakugo.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.hyakugo.co.jp/kinri/?utm_campaign=kinri&utm_medium=top_page&utm_source=p_top_upper"
+  ]
+ ]
+}

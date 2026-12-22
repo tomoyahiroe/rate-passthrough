@@ -1,0 +1,35 @@
+{
+ "host": "www.akita-bank.co.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "https://www.akita-bank.co.jp/news/news_abank/hp_riyou/",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.akita-bank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.akita-bank.co.jp/news/news_abank/hp_riyou/"
+  ],
+  [
+   "ok",
+   "https://www.akita-bank.co.jp/commission/"
+  ],
+  [
+   "ok",
+   "https://www.akita-bank.co.jp/personal/save/teiki_yokin/"
+  ],
+  [
+   "ok",
+   "https://www.akita-bank.co.jp/personal/save/tumitate_yokin/"
+  ],
+  [
+   "ok",
+   "https://www.akita-bank.co.jp/personal/save/futuu_yokin/"
+  ]
+ ]
+}

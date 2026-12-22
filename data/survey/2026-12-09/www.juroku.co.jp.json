@@ -1,0 +1,33 @@
+{
+ "host": "www.juroku.co.jp",
+ "status": "ok",
+ "rate_url": "https://www.juroku.co.jp/kinri/yokin/",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.625,
+   "3": 0.625,
+   "6": 0.625,
+   "12": 0.675,
+   "24": 0.925,
+   "36": 0.95,
+   "48": 0.975,
+   "60": 1.0
+  },
+  "as_of": "",
+  "std_terms": 7
+ },
+ "terms_url": "",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.juroku.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.juroku.co.jp/kinri/yokin/"
+  ]
+ ]
+}

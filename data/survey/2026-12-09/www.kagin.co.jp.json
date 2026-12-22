@@ -1,0 +1,40 @@
+{
+ "host": "www.kagin.co.jp",
+ "status": "partial",
+ "rate_url": "https://www.kagin.co.jp/kojin/savings/103_301.html",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {},
+  "as_of": "",
+  "std_terms": 0
+ },
+ "terms_url": "https://www.kagin.co.jp/000_002_1.html",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.kagin.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.kagin.co.jp/000_002_1.html"
+  ],
+  [
+   "ok",
+   "https://www.kagin.co.jp/kojin/savings/103_301.html"
+  ],
+  [
+   "ok",
+   "https://www.kagin.co.jp/kojin/savings/103_205.html"
+  ],
+  [
+   "ok",
+   "https://www.kagin.co.jp/kojin/savings/103_203.html"
+  ],
+  [
+   "ok",
+   "https://www.kagin.co.jp/library/100_kojin/pdf_201103/05_kijitusitei_yokin.pdf"
+  ]
+ ]
+}

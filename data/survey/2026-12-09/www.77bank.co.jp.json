@@ -1,0 +1,31 @@
+{
+ "host": "www.77bank.co.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "https://www.77bank.co.jp/77bank/policy/goriyou.html",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.77bank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.77bank.co.jp/77bank/policy/goriyou.html"
+  ],
+  [
+   "ok",
+   "https://www.77bank.co.jp/webriyou/"
+  ],
+  [
+   "ok",
+   "https://www.77bank.co.jp/kinri/"
+  ],
+  [
+   "ok",
+   "https://www.77bank.co.jp/tameru/benri/index.html"
+  ]
+ ]
+}

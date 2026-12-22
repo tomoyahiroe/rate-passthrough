@@ -1,0 +1,12 @@
+[Unit]
+Description=rate-passthrough: run the fetcher once a day
+
+[Timer]
+# 10:00 JST — after banks' overnight/morning rate updates take effect.
+OnCalendar=*-*-* 10:00:00 Asia/Tokyo
+RandomizedDelaySec=10min
+# If the machine was off/asleep at 10:00, run as soon as possible afterwards.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,41 @@
+{
+ "host": "www.miyagin.co.jp",
+ "status": "ok",
+ "rate_url": "https://www.miyagin.co.jp/fees-rate/rate/deposit/",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.525,
+   "3": 0.525,
+   "6": 0.525,
+   "12": 0.575,
+   "24": 0.7,
+   "36": 0.85,
+   "48": 0.975,
+   "60": 1.075
+  },
+  "as_of": "2026-12-07",
+  "std_terms": 7
+ },
+ "terms_url": "https://www.miyagin.co.jp/company/policy/site/",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.miyagin.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.miyagin.co.jp/company/policy/site/"
+  ],
+  [
+   "ok",
+   "https://www.miyagin.co.jp/fees-rate/rate/"
+  ],
+  [
+   "ok",
+   "https://www.miyagin.co.jp/fees-rate/rate/deposit/"
+  ]
+ ]
+}

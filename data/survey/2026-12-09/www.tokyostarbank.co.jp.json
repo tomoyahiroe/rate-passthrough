@@ -1,0 +1,15 @@
+{
+ "host": "www.tokyostarbank.co.jp",
+ "status": "robots_disallows_home",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "robots_disallow",
+   "https://www.tokyostarbank.co.jp/"
+  ]
+ ]
+}

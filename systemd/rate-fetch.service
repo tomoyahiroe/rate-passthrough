@@ -1,0 +1,18 @@
+[Unit]
+Description=rate-passthrough: daily fetch of bank posted-rate pages
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/code_box/rate-passthrough
+ExecStart=%h/code_box/rate-passthrough/.pyenv/bin/python3 collector/fetch.py
+# Rebuild data/rates.csv from all raw pages, even if some fetches failed.
+ExecStopPost=%h/code_box/rate-passthrough/.pyenv/bin/python3 collector/parse.py
+TimeoutStartSec=30min
+# Official series (BOJ API, MOF JGB yields, TIBOR, Flat35, BOJ meeting list), then tidy CSVs.
+# '-' = a failure here doesn't mark the bank collection as failed.
+ExecStopPost=-%h/code_box/rate-passthrough/.pyenv/bin/python3 history/fetch_history.py
+ExecStopPost=-%h/code_box/rate-passthrough/.pyenv/bin/python3 history/build_history.py
+# 1-minute bars (bank stocks, TOPIX, USD/JPY) from Yahoo; it keeps only ~7 days, so archive daily.
+ExecStopPost=-%h/code_box/rate-passthrough/intraday/.env/bin/python3 intraday/fetch_intraday.py

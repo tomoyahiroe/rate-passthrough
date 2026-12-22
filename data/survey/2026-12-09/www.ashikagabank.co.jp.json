@@ -1,0 +1,55 @@
+{
+ "host": "www.ashikagabank.co.jp",
+ "status": "partial",
+ "rate_url": "https://www.ashikagabank.co.jp/tameru/yokin/rate.php",
+ "parsed": {
+  "futsu": null,
+  "teiki": {
+   "1": 0.55,
+   "2": 0.55,
+   "3": 0.55,
+   "6": 0.55,
+   "12": 0.7,
+   "24": 0.8,
+   "36": 0.9,
+   "48": 1.0,
+   "60": 1.1,
+   "120": 1.35
+  },
+  "as_of": "2026-12-07",
+  "std_terms": 7
+ },
+ "terms_url": "https://www.ashikagabank.co.jp/policy/site.html",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.ashikagabank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.ashikagabank.co.jp/policy/site.html"
+  ],
+  [
+   "ok",
+   "https://www.ashikagabank.co.jp/contact.html"
+  ],
+  [
+   "ok",
+   "https://www.ashikagabank.co.jp/tameru/yokin/rate.php"
+  ],
+  [
+   "ok",
+   "https://www.ashikagabank.co.jp/tameru/shisan-unyo/"
+  ],
+  [
+   "ok",
+   "https://www.ashikagabank.co.jp/tameru/yokin/"
+  ],
+  [
+   "ok",
+   "https://www.ashikagabank.co.jp/tameru/yokin/lifemap.html"
+  ]
+ ]
+}

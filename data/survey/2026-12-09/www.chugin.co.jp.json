@@ -1,0 +1,38 @@
+{
+ "host": "www.chugin.co.jp",
+ "status": "ok",
+ "rate_url": "https://www.chugin.co.jp/rate_fee/rate/yen_yokin/",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.585,
+   "3": 0.585,
+   "6": 0.6,
+   "12": 0.625,
+   "24": 0.7,
+   "36": 0.8,
+   "48": 0.9,
+   "60": 1.0,
+   "120": 1.2
+  },
+  "as_of": "2026-11-02",
+  "std_terms": 7
+ },
+ "terms_url": "",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.chugin.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.chugin.co.jp/rate_fee/"
+  ],
+  [
+   "ok",
+   "https://www.chugin.co.jp/rate_fee/rate/yen_yokin/"
+  ]
+ ]
+}

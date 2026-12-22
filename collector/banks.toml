@@ -1,0 +1,343 @@
+# Bank registry for the daily rate collector.
+#
+# Each [[bank]] has one or more [[bank.source]] URLs. The fetcher saves every
+# source's raw response every day; parsing happens separately (collector/parse.py),
+# so a parser bug never loses data.
+#
+# tos:     result of checking the bank's site terms for bans on automated access.
+# checked: date robots.txt + terms were checked.
+# Set enabled = false to stop collecting a bank (its past data is kept).
+
+[[bank]]
+id = "mufg"
+name = "三菱UFJ銀行"
+type = "megabank"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.bk.mufg.jp/ippan/site/index.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.bk.mufg.jp/ippan/kinri/yen_yokin.html"
+  [[bank.source]]
+  name = "data"  # rates live in this JS file (K001… codes); page maps codes to products
+  url = "https://www.bk.mufg.jp/cdocs/list_j/kinri/js/yokin.js"
+
+[[bank]]
+id = "smbc"
+name = "三井住友銀行"
+type = "megabank"
+enabled = true
+checked = "2026-12-09"
+tos = "terms page not found; robots.txt allows — kept by owner decision 2026-12-10"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.smbc.co.jp/kojin/kinri/yokin.html"
+
+[[bank]]
+id = "jpbank"
+name = "ゆうちょ銀行"
+type = "other"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.jp-bank.japanpost.jp/policy/site/pcy_st_index.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.jp-bank.japanpost.jp/kinri/kinri.html"
+
+[[bank]]
+id = "rakuten"
+name = "楽天銀行"
+type = "net"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.rakuten-bank.co.jp/rules/"
+# Savings rate only: the time-deposit table is an iframe on rbweb.rakuten-bank.co.jp,
+# whose robots.txt is \"Disallow: /\" -> not collected.
+  [[bank.source]]
+  name = "page"
+  url = "https://www.rakuten-bank.co.jp/interest/details.html"
+
+[[bank]]
+id = "paypay"
+name = "PayPay銀行"
+type = "net"
+enabled = true
+checked = "2026-12-09"
+tos = "no ban on access; bans unauthorized reuse (copy/modify/republish) of content — do not publish raw pages — https://www.paypay-bank.co.jp/terms/index.html"
+  [[bank.source]]
+  name = "page"  # the public page embeds this frame, which holds the rates
+  url = "https://login.paypay-bank.co.jp/wctx/NBCW2101.do?__gid=kinri&__type=0003&__sid=00000&__fid=NBG13300&__ngid=NBG13300G11&B_ID=1&__uid=00000"
+
+[[bank]]
+id = "jibun"
+name = "auじぶん銀行"
+type = "net"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.jibunbank.co.jp/guide/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.jibunbank.co.jp/interest_and_commission/interest/"
+
+[[bank]]
+id = "gmoa"
+name = "GMOあおぞらネット銀行"
+type = "net"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://gmo-aozora.com/policy/about-site.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://gmo-aozora.com/priv/contents/interest.html"
+
+[[bank]]
+id = "hokuyo"
+name = "北洋銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.hokuyobank.co.jp/info/site.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.hokuyobank.co.jp/rates/"
+
+[[bank]]
+id = "fukuoka"
+name = "福岡銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.fukuokabank.co.jp/conditions/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.fukuokabank.co.jp/price/depositrate/"
+
+[[bank]]
+id = "kyoto"
+name = "京都銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.kyotobank.co.jp/sitepolicy/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.kyotobank.co.jp/kinri/yokin/"
+
+[[bank]]
+id = "chiba"
+name = "千葉銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "terms page not found; robots.txt allows — kept by owner decision 2026-12-10 (Crawl-delay: 5)"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.chibabank.co.jp/kinri/yokin"
+
+# ---------------------------------------------------------------------------
+# Excluded / to do
+# ---------------------------------------------------------------------------
+# みずほ銀行, りそな銀行, イオン銀行 — "Access Denied" to automated clients (bot block). Excluded.
+# 住信SBIネット銀行 — rates rendered client-side by JS; need to find the data endpoint.
+# ソニー銀行, SBI新生銀行, 東京スター銀行 — robots.txt disallows (survey 2026-12-09). Excluded.
+# 横浜銀行, 常陽銀行, 静岡銀行 — rate page with figures not found yet.
+
+# ---------------------------------------------------------------------------
+# Added 2026-12-09 from collector/survey.py (generic parser; values hand-checked)
+# ---------------------------------------------------------------------------
+
+[[bank]]
+id = "uibank"
+name = "UI銀行"
+type = "net"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.uibank.co.jp/info/policy/site/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.uibank.co.jp/rate_fee/rate/"
+
+[[bank]]
+id = "chugin"
+name = "中国銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "terms page not found; robots.txt allows — kept by owner decision 2026-12-10"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.chugin.co.jp/rate_fee/rate/yen_yokin/"
+
+[[bank]]
+id = "shiga"
+name = "滋賀銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.shigagin.com/personal/support/sitepolicy.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.shigagin.com/rate/deposit/"
+
+[[bank]]
+id = "hyakugo"
+name = "百五銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "terms page not found; robots.txt allows — kept by owner decision 2026-12-10"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.hyakugo.co.jp/kinri/"
+
+[[bank]]
+id = "juroku"
+name = "十六銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "terms page not found; robots.txt allows — kept by owner decision 2026-12-10"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.juroku.co.jp/kinri/yokin/"
+
+[[bank]]
+id = "gogin"
+name = "山陰合同銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.gogin.co.jp/sitepolicy/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.gogin.co.jp/rate/yen/"
+
+[[bank]]
+id = "yamagata"
+name = "山形銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.yamagatabank.co.jp/aboutuse/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.yamagatabank.co.jp/release/rate_deposit.html"
+
+[[bank]]
+id = "ikedasenshu"
+name = "池田泉州銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.sihd-bk.jp/userguide/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.sihd-bk.jp/personal/interest/yen/"
+
+[[bank]]
+id = "oita"
+name = "大分銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "terms page not found; robots.txt allows — kept by owner decision 2026-12-10"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.oitabank.co.jp/interestrate-fee/kinri/yokin.html"
+
+[[bank]]
+id = "miyazaki"
+name = "宮崎銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.miyagin.co.jp/company/policy/site/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.miyagin.co.jp/fees-rate/rate/deposit/"
+
+# Survey 2026-12-09 exclusions: ソニー銀行, SBI新生銀行, 東京スター銀行 (robots.txt disallows),
+# ローソン銀行 (HTTP 403). (Partial parses fixed 2026-12-10, see below.) Not found by survey: 住信SBI, セブン, みんな, 三井住友信託, 横浜, 常陽, 静岡,
+# きらぼし, 武蔵野, 群馬, 七十七, 広島, 伊予, 八十二, 山口, 西日本シティ, 南都, 大垣共立, 北陸,
+# 北國, 東邦, 琉球, 秋田, 岩手.
+
+# ---------------------------------------------------------------------------
+# Added 2026-12-10: the 7 partial parses, fixed with p_tuned overrides in parse.py
+# ---------------------------------------------------------------------------
+
+[[bank]]
+id = "daiwa"
+name = "大和ネクスト銀行"
+type = "net"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.bank-daiwa.co.jp/policy/site/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.bank-daiwa.co.jp/rate/"
+
+[[bank]]
+id = "ashikaga"
+name = "足利銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.ashikagabank.co.jp/policy/site.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.ashikagabank.co.jp/tameru/yokin/rate.php"
+
+[[bank]]
+id = "higo"
+name = "肥後銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.higobank.co.jp/policy/sitepolicy/"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.higobank.co.jp/rate/"
+
+[[bank]]
+id = "kagin"
+name = "鹿児島銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.kagin.co.jp/000_002_1.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.kagin.co.jp/kojin/savings/103_301.html"
+
+[[bank]]
+id = "okinawa"
+name = "沖縄銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.okinawa-bank.co.jp/policy/terms.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.okinawa-bank.co.jp/kinri/yokin.html"
+
+[[bank]]
+id = "chibakogyo"
+name = "千葉興業銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.chibakogyo-bank.co.jp/other/website.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.chibakogyo-bank.co.jp/kinri/yokin.html"
+
+[[bank]]
+id = "kiyo"
+name = "紀陽銀行"
+type = "regional"
+enabled = true
+checked = "2026-12-09"
+tos = "no prohibition found — https://www.kiyobank.co.jp/rule.html"
+  [[bank.source]]
+  name = "page"
+  url = "https://www.kiyobank.co.jp/personal/bankloan/ratelist/loan.php"

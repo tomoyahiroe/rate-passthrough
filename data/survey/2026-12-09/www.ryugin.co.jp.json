@@ -1,0 +1,15 @@
+{
+ "host": "www.ryugin.co.jp",
+ "status": "no_rate_page_found",
+ "rate_url": "",
+ "parsed": null,
+ "terms_url": "",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.ryugin.co.jp/"
+  ]
+ ]
+}

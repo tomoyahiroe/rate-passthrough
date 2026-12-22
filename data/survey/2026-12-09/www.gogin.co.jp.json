@@ -1,0 +1,42 @@
+{
+ "host": "www.gogin.co.jp",
+ "status": "ok",
+ "rate_url": "https://www.gogin.co.jp/rate/yen/",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.625,
+   "3": 0.625,
+   "6": 0.625,
+   "12": 0.625,
+   "24": 0.825,
+   "36": 0.85,
+   "48": 0.875,
+   "60": 1.1,
+   "120": 1.35
+  },
+  "as_of": "",
+  "std_terms": 7
+ },
+ "terms_url": "https://www.gogin.co.jp/sitepolicy/",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.gogin.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.gogin.co.jp/sitepolicy/"
+  ],
+  [
+   "ok",
+   "https://www.gogin.co.jp/rate/"
+  ],
+  [
+   "ok",
+   "https://www.gogin.co.jp/rate/yen/"
+  ]
+ ]
+}

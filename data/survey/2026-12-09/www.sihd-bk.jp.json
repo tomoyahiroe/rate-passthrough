@@ -1,0 +1,39 @@
+{
+ "host": "www.sihd-bk.jp",
+ "status": "ok",
+ "rate_url": "https://www.sihd-bk.jp/personal/interest/yen/",
+ "parsed": {
+  "futsu": 0.5,
+  "teiki": {
+   "1": 0.575,
+   "3": 0.575,
+   "6": 0.575,
+   "12": 0.6,
+   "24": 0.7,
+   "36": 0.8,
+   "48": 0.85,
+   "60": 1.0,
+   "84": 1.05,
+   "120": 1.15
+  },
+  "as_of": "",
+  "std_terms": 7
+ },
+ "terms_url": "https://www.sihd-bk.jp/userguide/",
+ "terms_hits": [],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.sihd-bk.jp/"
+  ],
+  [
+   "ok",
+   "https://www.sihd-bk.jp/userguide/"
+  ],
+  [
+   "ok",
+   "https://www.sihd-bk.jp/personal/interest/yen/"
+  ]
+ ]
+}

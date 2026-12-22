@@ -1,0 +1,51 @@
+{
+ "host": "www.chibakogyo-bank.co.jp",
+ "status": "partial",
+ "rate_url": "https://www.chibakogyo-bank.co.jp/kinri/yokin.html",
+ "parsed": {
+  "futsu": null,
+  "teiki": {
+   "1": 0.625,
+   "3": 0.625,
+   "6": 0.625,
+   "12": 0.7,
+   "24": 0.8,
+   "36": 0.9,
+   "48": 1.0,
+   "60": 1.1
+  },
+  "as_of": "2026-12-07",
+  "std_terms": 7
+ },
+ "terms_url": "https://www.chibakogyo-bank.co.jp/other/website.html",
+ "terms_hits": [
+  "いについて 法人等のお客さまの情報の共同利用について お取引時の確認について 本ウェブサイトのご利用にあたって チャットボットについて 預金保険制度について 金銭債権等と預金等との誤認防止について マネー・"
+ ],
+ "notes": [],
+ "requests": [
+  [
+   "ok",
+   "https://www.chibakogyo-bank.co.jp/"
+  ],
+  [
+   "ok",
+   "https://www.chibakogyo-bank.co.jp/other/website.html"
+  ],
+  [
+   "ok",
+   "https://www.chibakogyo-bank.co.jp/kinri/loan.html"
+  ],
+  [
+   "ok",
+   "https://www.chibakogyo-bank.co.jp/kojin/futsu/"
+  ],
+  [
+   "ok",
+   "https://www.chibakogyo-bank.co.jp/kojin/teiki/"
+  ],
+  [
+   "ok",
+   "https://www.chibakogyo-bank.co.jp/kinri/yokin.html"
+  ]
+ ]
+}

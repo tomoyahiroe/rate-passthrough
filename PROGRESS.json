@@ -1,0 +1,158 @@
+{
+  "updated": "2026-12-22T11:00:00+09:00",
+  "milestones": [
+    {
+      "date": "2026-12-09",
+      "label": "Daily collection starts"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Descriptive-statistics report due + programming test"
+    },
+    {
+      "date": "2026-12-18",
+      "label": "BOJ policy decision (meeting 12/17–18)"
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Interim report (descriptive statistics) due"
+    },
+    {
+      "date": "2027-01-22",
+      "label": "Next BOJ meeting"
+    },
+    {
+      "date": "2027-01-28",
+      "label": "Machine-learning test"
+    },
+    {
+      "date": "2027-01-29",
+      "label": "Collection end as first planned (extension proposed)"
+    },
+    {
+      "date": "2027-02-04",
+      "label": "Poster session + reflection sheet"
+    }
+  ],
+  "tasks": [
+    {
+      "group": "Collection",
+      "title": "Daily fetcher + robots/terms checks",
+      "status": "done",
+      "date": "2026-12-09"
+    },
+    {
+      "group": "Collection",
+      "title": "systemd timer (10:00 JST) + auto-parse",
+      "status": "done",
+      "date": "2026-12-09"
+    },
+    {
+      "group": "Collection",
+      "title": "Parsers for first 11 banks",
+      "status": "done",
+      "date": "2026-12-09"
+    },
+    {
+      "group": "Collection",
+      "title": "Expand to 21 banks (generic parser + survey)",
+      "status": "done",
+      "date": "2026-12-09"
+    },
+    {
+      "group": "Collection",
+      "title": "Fix 7 partial banks → 28 banks",
+      "status": "done",
+      "date": "2026-12-10"
+    },
+    {
+      "group": "Collection",
+      "title": "Linger enabled (runs while logged out)",
+      "status": "done",
+      "date": "2026-12-10"
+    },
+    {
+      "group": "Tooling",
+      "title": "Dashboard (rates / progress / Claude usage)",
+      "status": "done",
+      "date": "2026-12-10"
+    },
+    {
+      "group": "Data",
+      "title": "Historical BOJ / MOF JGB / TIBOR / Flat35 series + BOJ meeting dates",
+      "status": "done",
+      "date": "2026-12-10"
+    },
+    {
+      "group": "Data",
+      "title": "Announcement-date sheet (bank rate-change press releases)",
+      "status": "doing"
+    },
+    {
+      "group": "Data",
+      "title": "Check notices against archived bank pages (1,200 of 1,204 rates agree)",
+      "status": "done",
+      "date": "2026-12-10"
+    },
+    {
+      "group": "Data",
+      "title": "Fill banks without notices from archived pages (savings partly done; time deposits next)",
+      "status": "doing"
+    },
+    {
+      "group": "Collection",
+      "title": "Keep 6 banks without a terms page (SMBC, Chiba, Chugoku, Hyakugo, Juroku, Oita)",
+      "status": "done",
+      "date": "2026-12-10"
+    },
+    {
+      "group": "Publish",
+      "title": "Descriptive-statistics interim report (MyST → PDF; due 12/25): 7 tables + 6 figures drafted",
+      "status": "doing"
+    },
+    {
+      "group": "Publish",
+      "title": "Check the report against the source notices (name/ID added)",
+      "status": "todo",
+      "owner": "you"
+    },
+    {
+      "group": "Analysis",
+      "title": "Event study around 12/18",
+      "status": "todo"
+    },
+    {
+      "group": "Analysis",
+      "title": "Pass-through regression",
+      "status": "todo"
+    },
+    {
+      "group": "Analysis",
+      "title": "Bank-type comparison",
+      "status": "todo"
+    },
+    {
+      "group": "Publish",
+      "title": "Report + GitHub repo",
+      "status": "todo"
+    },
+    {
+      "group": "Data",
+      "title": "Daily-window JGB surprise per BOJ decision (surprises.csv)",
+      "status": "done",
+      "date": "2026-12-18"
+    },
+    {
+      "group": "Collection",
+      "title": "1-minute bars for bank stocks / TOPIX / USD-JPY (yfinance, daily archive)",
+      "status": "done",
+      "date": "2026-12-18"
+    },
+    {
+      "group": "Collection",
+      "title": "J-Quants minute data (paid add-on: sign up + decide)",
+      "status": "todo",
+      "owner": "you"
+    }
+  ]
+}
